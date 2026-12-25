@@ -30,10 +30,9 @@ No installation, no build process, no npm packages needed. It just works.
 
 ### For Development
 
-1. Clone the repository and open it in VS Code
-2. Edit files under [`/src/scripts`](/src/scripts) or [`/src/css.css`](/src/css.css)
-3. Refresh the browser to see changes
-4. Use browser DevTools for debugging
+1. Clone the repo's `main` branch (`git clone https://github.com/The-PRISM-Team/noema.git`)
+2. Edit files under [`/src`](/src)
+3. There is no step 3
 
 > **Note:** The project works both via `file://` protocol (opening HTML directly) and when served via HTTP (e.g., `npx serve`).
 
@@ -80,7 +79,6 @@ No installation, no build process, no npm packages needed. It just works.
 - **[`/src/assets`](/src/assets)** - Fonts, icons, sounds, and other static resources.
 - **[`/src/subpages`](/src/subpages)** - Standalone mini-apps that integrate with the console.
 - **[`/misc/markdowns`](/misc/markdowns)** - Project documentation, TODOs, and specifications.
-- **[`/vscode-extension`](/vscode-extension)** - Custom VS Code color themes based on Noema palettes.
 
 ---
 
@@ -91,48 +89,44 @@ No installation, no build process, no npm packages needed. It just works.
 - **No build tools** - Write ES6+ JavaScript that runs directly in browsers
 - **Tabs for indentation** - The linter auto-fixes formatting on commit
 - **camelCase naming** - For variables and functions
-- **Minimal comments** - Code should be self-documenting; comment only complex logic
+- **Minimal comments** - Code should be self-documenting; only comment on complex logic
 
 ### Common Tasks
 
 #### Adding a Theme
 
-1. Add to `bgColors` object in [`/src/scripts/bg.js`](/src/scripts/bg.js)
+Add to `bgColors` object in [`/src/scripts/bg.js`](/src/scripts/bg.js):
 
 ```json
-"mytheme": {
+"my theme": {
     "top": "#color1",
     "bottom": "#color2",
     "accentColor": "#color3"
 }
 ```
 
-2. Add UI option in [`/src/scripts/ui.js`](/src/scripts/ui.js) (`themeTab` section)
-3. Optional: Create matching VS Code theme in [`/vscode-extension/themes`](/vscode-extension/themes)
-
 #### Adding a Preference
 
 1. Set default in [`/src/scripts/preinit.js`](/src/scripts/preinit.js)
 2. Create UI option in [`/src/scripts/ui.js`](/src/scripts/ui.js)
 3. Store value in `localStorage`
-4. Apply setting where needed
 
 #### Adding UI Sounds
 
-1. Place `.mp3` file in [`/src/assets/sounds/menu`](/src/assets/sounds/menu)
+1. Place the `.mp3` or `.flac` file in [`/src/assets/sounds/menu`](/src/assets/sounds/menu) (MP3 recommended for support, add FLAC file for higher fidelity when supported)
 2. Add filename to `sounds` array in [`/src/scripts/sounds.js`](/src/scripts/sounds.js)
-3. Use `playSound('soundname')` to play
+3. Use `playSound('soundname')` to test and play it
 
 ### Testing
 
 Manual testing is required. Check:
 
 - Keyboard navigation (WASD/Arrows)
-- Gamepad support (if available)
+- Gamepad support (if applicable)
 - Settings persistence (Fast Reboot using UI selection)
 - Disabled effect modes
 - Different browsers
-- Console for errors (the system already notifies you of errors via sound and a visual counter)
+- Console for errors (the system already notifies you of errors via sound and a visual counter when debug mode is enabled)
 
 ---
 
@@ -179,37 +173,6 @@ Small, focused PRs are reviewed faster. Open an issue first for major features.
 - Package format: ZIP-based
 - Structure: `/assets` for resources, `/scripts` for code
 - Entry point: `index.html` at package root (loaded via `<iframe>`)
-
-## VS Code Themes
-
-The repository includes 18+ custom VS Code themes based on Noema's color palettes, including:
-
-- **Cherry** - Pink/magenta dark theme
-- **Frogleaf** - Green-based dark theme
-- **Watermelon Sugar** - Pink and green gradient
-- **Trans Flag**, **Bisexual Flag**, **Lesbian Flag**, **Gay Flag** - Pride themes
-- And many more!
-
-### Installation
-
-1. Open [`/vscode-extension`](/vscode-extension) in VS Code
-2. Press `F1` > `Developer: Reload Window`
-3. Open Command Palette and select "Color Theme"
-4. Choose any theme from the "Noema" category
-
-Or package and install: `vsce package` then install the `.vsix` file.
-
----
-
-## Resources
-
-- [Contributing Guide](/CONTRIBUTING.md)
-- [Collaboration Guidelines](/COLLABORATION.md)
-- [TODO List](/misc/markdowns/TODO.md)
-- [Versioning Specification](/misc/markdowns/VERSIONING.md)
-- [Agent Instructions](/misc/markdowns/AGENTS.md)
-- [Useful Commands](/misc/markdowns/CMDS.md)
-- [Changelog](/src/assets/misc/CHANGELOG.md)
 
 ---
 
