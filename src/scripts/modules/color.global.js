@@ -1020,7 +1020,7 @@ var Color = (function () {
 
 	const regex = {
 		// Need to list calc(NaN) explicitly as otherwise its ending paren would terminate the function call
-		function: /^([a-z]+)\(((?:calc\(NaN\)|.)+?)\)$/i,
+		function: /^([a-z]+)\(((?:calc\(NaN\)|c(?!alc\(NaN\))|[^c])+?)\)$/i,
 		number: /^([-+]?(?:[0-9]*\.)?[0-9]+(e[-+]?[0-9]+)?)$/i,
 		unitValue: RegExp(`(${Object.keys(units).join('|')})$`),
 
