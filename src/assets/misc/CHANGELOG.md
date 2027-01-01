@@ -37,12 +37,6 @@
 
 ---
 
-## Milestone: Games
-
-- Added game loader
-
-- todo!
-
 ### UI Changes
 
 - Added `⋮ Fast Reboot` to the `⋮ Power` tab to skip startup animation once on the next boot
@@ -134,6 +128,8 @@
 - Added `⋮ Frogleaf` theme
 
 - Moved `⋮ Watermelon Sugar` theme up on the theme list for separation between flag-based themes and non-flag-based themes
+
+- Added game unpacker
 
 - Updated save file format
 
